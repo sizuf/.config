@@ -13,6 +13,16 @@ config.keys = {
     mods = 'CMD',
     action = wezterm.action.CloseCurrentPane { confirm = true },
   },
+{
+    key = 'RightArrow',
+    mods = 'CMD',
+    action = wezterm.action{ActivatePaneDirection='Next'},
+  },
+  {
+    key = 'LeftArrow',
+    mods = 'CMD',
+    action = wezterm.action{ActivatePaneDirection='Prev'},
+  },
 
 }
 config.font_size = 16
