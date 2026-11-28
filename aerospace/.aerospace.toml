@@ -118,6 +118,7 @@ automatically-unhide-macos-hidden-apps = false
 
     cmd-shift-m = 'fullscreen'
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
+    # Letter workspaces with apps: if the workspace is empty, launch its app
     alt-1 = 'workspace 1'
     alt-2 = 'workspace 2'
     alt-3 = 'workspace 3'
@@ -128,24 +129,24 @@ automatically-unhide-macos-hidden-apps = false
     alt-8 = 'workspace 8'
     alt-9 = 'workspace 9'
     alt-a = 'workspace A' # In your config, you can drop workspace bindings that you don't need
-    alt-b = 'workspace B'
+    alt-b = ['workspace B', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace B --count)" = 0 ] && open -b app.zen-browser.zen''']
     alt-c = 'workspace C'
-    alt-d = 'workspace D'
+    alt-d = ['workspace D', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace D --count)" = 0 ] && open -b com.hnc.Discord''']
     alt-e = 'workspace E'
     alt-f = 'workspace F'
     alt-g = 'workspace G'
-    alt-i = 'workspace I'
-    alt-m = 'workspace M'
+    alt-i = ['workspace I', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace I --count)" = 0 ] && open -b com.jetbrains.intellij''']
+    alt-m = ['workspace M', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace M --count)" = 0 ] && open -b com.TickTick.task.mac''']
     alt-n = 'workspace N'
-    alt-o = 'workspace O'
+    alt-o = ['workspace O', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace O --count)" = 0 ] && open -b md.obsidian''']
     alt-p = 'workspace P'
     alt-q = 'workspace Q'
     alt-r = 'workspace R'
-    alt-s = 'workspace S'
-    alt-t = 'workspace T'
+    alt-s = ['workspace S', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace S --count)" = 0 ] && open -b com.spotify.client''']
+    alt-t = ['workspace T', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace T --count)" = 0 ] && open -b com.github.wez.wezterm''']
     alt-u = 'workspace U'
     alt-v = 'workspace V'
-    alt-w = 'workspace W'
+    alt-w = ['workspace W', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace W --count)" = 0 ] && open -b com.jetbrains.WebStorm''']
     alt-x = 'workspace X'
     alt-y = 'workspace Y'
     alt-z = 'workspace Z'
@@ -215,7 +216,7 @@ automatically-unhide-macos-hidden-apps = false
 
 # when MacOs starts those apps, AeroSpace will move them to their respective windows 
 [[on-window-detected]]
-    if.app-id = 'company.thebrowser.Browser'
+    if.app-id = 'app.zen-browser.zen'
     run = 'move-node-to-workspace B'
 
 [[on-window-detected]]
