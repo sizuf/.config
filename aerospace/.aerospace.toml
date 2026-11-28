@@ -135,8 +135,8 @@ automatically-unhide-macos-hidden-apps = false
     alt-e = 'workspace E'
     alt-f = 'workspace F'
     alt-g = 'workspace G'
-    alt-i = ['workspace I', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace I --count)" = 0 ] && open -b com.jetbrains.intellij''']
-    alt-m = ['workspace M', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace M --count)" = 0 ] && open -b com.TickTick.task.mac''']
+    alt-i = 'workspace I'
+    alt-m = 'workspace M'
     alt-n = 'workspace N'
     alt-o = ['workspace O', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace O --count)" = 0 ] && open -b md.obsidian''']
     alt-p = 'workspace P'
@@ -146,7 +146,7 @@ automatically-unhide-macos-hidden-apps = false
     alt-t = ['workspace T', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace T --count)" = 0 ] && open -b com.github.wez.wezterm''']
     alt-u = 'workspace U'
     alt-v = 'workspace V'
-    alt-w = ['workspace W', '''exec-and-forget [ "$(/opt/homebrew/bin/aerospace list-windows --workspace W --count)" = 0 ] && open -b com.jetbrains.WebStorm''']
+    alt-w = 'workspace W'
     alt-x = 'workspace X'
     alt-y = 'workspace Y'
     alt-z = 'workspace Z'
@@ -232,20 +232,8 @@ automatically-unhide-macos-hidden-apps = false
     run = 'move-node-to-workspace D'
 
 [[on-window-detected]]
-    if.app-id = 'com.TickTick.task.mac'
-    run = 'move-node-to-workspace M'
-
-[[on-window-detected]]
     if.app-id = 'com.spotify.client'
     run = 'move-node-to-workspace S'
-
-[[on-window-detected]]
-    if.app-id = 'com.jetbrains.intellij'
-    run = 'move-node-to-workspace I' 
-
-[[on-window-detected]]
-    if.app-id = 'com.jetbrains.WebStorm'
-    run = 'move-node-to-workspace W' 
 
 #doesn't work. also when running 'aerospace list-apps' doesnt detect it 
 [[on-window-detected]]
